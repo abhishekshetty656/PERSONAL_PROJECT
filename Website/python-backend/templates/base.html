@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IPL Last Digit Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="{{ url_for('dashboard') }}">IPL Last Digit</a>
+        <nav>
+          <a href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('history') }}">History</a>
+          <a href="{{ url_for('leaderboard') }}">Leaderboard</a>
+          {% if user and user['role'] == 'admin' %}
+          <a href="{{ url_for('admin_panel') }}">Admin</a>
+          {% endif %}
+          {% if user %}
+          <a href="{{ url_for('logout') }}" class="button">Logout</a>
+          {% else %}
+          <a href="{{ url_for('login') }}" class="button">Login</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

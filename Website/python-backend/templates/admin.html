@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid dashboard-grid">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h1>Admin Panel</h1>
+        <p class="muted">Create matches and publish results.</p>
+      </div>
+      {% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+      {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+    </div>
+
+    <div class="card-section">
+      <h2>Platform overview</h2>
+      <div class="info-grid admin-grid">
+        <div class="info-block"><span>Total users</span><strong>{{ overview['total_users'] }}</strong></div>
+        <div class="info-block"><span>Open matches</span><strong>{{ overview['open_matches'] }}</strong></div>
+        <div class="info-block"><span>Total bets</span><strong>{{ overview['total_bets'] }}</strong></div>
+        <div class="info-block"><span>Transactions</span><strong>{{ overview['total_transactions'] }}</strong></div>
+      </div>
+    </div>
+
+    <form method="post" class="card-section form-grid">
+      <h2>Create new match</h2>
+      <label>Title</label>
+      <input type="text" name="title" required />
+      <label>Description</label>
+      <textarea name="description"></textarea>
+      <label>Entry fee</label>
+      <input type="number" name="entry_fee" value="10" min="1" />
+      <label>Prize amount</label>
+      <input type="number" name="prize_amount" value="30" min="10" />
+      <button type="submit" class="button button-primary">Create match</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-header"><h2>All matches</h2></div>
+    <div class="card-section">
+      {% for match in matches %}
+      <div class="match-row">
+        <div>
+          <strong>{{ match['title'] }}</strong>
+          <p class="muted">{{ match['description'] }}</p>
+        </div>
+        <div class="match-meta">
+          <span>Status: {{ match['status'] }}</span>
+          <span>Entry ₹{{ match['entry_fee'] }}</span>
+          <span>Prize ₹{{ match['prize_amount'] }}</span>
+          <span>Result digit: {{ match['result_digit'] or '–' }}</span>
+        </div>
+      </div>
+      {% else %}
+      <p class="muted">No matches available.</p>
+      {% endfor %}
+    </div>
+
+    <div class="card-section">
+      <h2>Enter match result</h2>
+      <form action="{{ url_for('admin_result') }}" method="post" class="form-grid">
+        <label>Match</label>
+        <select name="match_id" required>
+          <option value="">Select match</option>
+          {% for match in matches %}
+          <option value="{{ match['id'] }}">{{ match['title'] }} ({{ match['status'] }})</option>
+          {% endfor %}
+        </select>
+        <label>Final score</label>
+        <input type="number" name="score" required />
+        <button type="submit" class="button button-primary">Publish result</button>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

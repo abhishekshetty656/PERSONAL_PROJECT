@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <h1>Match history</h1>
+    <p class="muted">Completed matches and final results.</p>
+  </div>
+  <div class="card-section">
+    {% if matches %}
+    <div class="history-grid">
+      {% for match in matches %}
+      <div class="history-card">
+        <h2>{{ match['title'] }}</h2>
+        <p class="muted">{{ match['description'] }}</p>
+        <div class="info-grid">
+          <span>Status: {{ match['status'] }}</span>
+          <span>Final digit: {{ match['result_digit'] or 'Pending' }}</span>
+          <span>Prize: ₹{{ match['prize_amount'] }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">No history available yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

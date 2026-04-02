@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h1>Leaderboard</h1>
+      <p class="muted">Top wallets across the platform.</p>
+    </div>
+  </div>
+  <div class="card-section leaderboard-list">
+    {% if leaders %}
+    {% for user in leaders %}
+    <div class="leader-row">
+      <span>{{ loop.index }}. {{ user['username'] }}</span>
+      <strong>₹{{ user['wallet'] }}</strong>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p class="muted">No leaderboard data yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

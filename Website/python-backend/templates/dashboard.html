@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid dashboard-grid">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h1>Welcome back, {{ user['username'] }}</h1>
+        <p class="muted">{{ user['email'] }}</p>
+      </div>
+      <div class="wallet-card">Wallet: ₹{{ user['wallet'] }}</div>
+    </div>
+
+    <div class="card-section">
+      <div class="info-grid">
+        <span>Total amount bet: ₹{{ total_bet_amount }}</span>
+        <span>Current match stake: ₹{{ active_bet_amount }}</span>
+      </div>
+    </div>
+
+    {% if active_match %}
+    <div class="card-section">
+      <h2>Active match</h2>
+      <p>{{ active_match['title'] }}</p>
+      <p class="muted">{{ active_match['description'] }}</p>
+      <div class="info-grid">
+        <span>Entry fee: ₹{{ active_match['entry_fee'] }}</span>
+        <span>Prize: ₹{{ active_match['prize_amount'] }}</span>
+        <span>Status: {{ active_match['status'] }}</span>
+      </div>
+    </div>
+
+    <form action="{{ url_for('place_bet') }}" method="post" class="card-section">
+      <input type="hidden" name="match_id" value="{{ active_match['id'] }}" />
+      <h2>Select up to 3 digits</h2>
+      <div class="digits-grid">
+        {% for digit in range(10) %}
+        <label class="digit-cell">
+          <input type="checkbox" name="digits" value="{{ digit }}" />
+          <span>{{ digit }}</span>
+        </label>
+        {% endfor %}
+      </div>
+      <button type="submit" class="button button-primary">Place bet</button>
+    </form>
+    {% else %}
+    <div class="card-section">
+      <h2>No active match</h2>
+      <p class="muted">Check back later for the next IPL round.</p>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>My bets</h2>
+    </div>
+    <div class="card-section">
+      {% if my_bets %}
+      <div class="bet-list">
+        {% for bet in my_bets %}
+        <div class="bet-row">
+          <div>
+            <strong>{{ bet['title'] }}</strong>
+            <p class="muted">Digits: {{ bet['digits'] }}</p>
+          </div>
+          <div class="status status-{{ bet['status'] }}">{{ bet['status'] }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="muted">No bets placed yet.</p>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}
